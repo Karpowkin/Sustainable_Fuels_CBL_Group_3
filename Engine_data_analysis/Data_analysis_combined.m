@@ -571,7 +571,7 @@ title(['Peak pressure vs SOI, ' Fuel.name]);
 figure(8); hold on      % Indicated efficiency vs CA50
 for L = loads
     sel = [R.load] == L;
-    plot([R(sel).CA50], 100*[R(sel).eta], 'o', 'LineWidth', 1.5);
+    plot([R(sel).CA50], 100*[R(sel).eta], 'o-', 'LineWidth', 1.5);
 end
 hold off; grid on
 xlabel('CA50 [deg ATDC]');
@@ -601,7 +601,7 @@ xlabel('SOI [deg bTDC]');
 ylabel('Burn duration CA10-CA90 [deg]');
 legend(arrayfun(@(L) sprintf('%.1f bar', L), loads, 'UniformOutput', false), 'Location','best');
 title(['Burn duration vs SOI, ' Fuel.name]);
-%% 4. Optimal SOI  [TODO - teammate]
+%% 4. Optimal SOI 
 % Select the measured SOI with the highest indicated efficiency per load.
 % Only points that pass the data quality checks are considered.
 fprintf('\nBest measured SOI per load (max efficiency):\n');
