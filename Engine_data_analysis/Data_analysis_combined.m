@@ -83,29 +83,29 @@ switch testName
       % HVO properties
       Fuel.name = 'HVO';
       Fuel.LHV  = 44.1*MJ;   % [J/kg]
-      Fuel.wC   = 0.858;   % carbon mass fraction [-]
-      Fuel.wH   = NaN;
-      Fuel.wO   = NaN;
-      Fuel.AFRst = NaN;
+      Fuel.wC   = 0.850;   % carbon mass fraction [-]
+      Fuel.wH   = 0.150;
+      Fuel.wO   = 0;
+      Fuel.AFRst = 14.93;
 
     case 'Test3_OME12_5'
       % OME 12.5 properties
       Fuel.name = 'OME 12.5';
-      Fuel.LHV  = 36.2*MJ;   % [J/kg]
+      Fuel.LHV  = 39.6*MJ;   % [J/kg]
       Fuel.wC   = 0.798;   % carbon mass fraction [-]
-      Fuel.wH   = NaN;
-      Fuel.wO   = NaN;
-      Fuel.AFRst = NaN;
+      Fuel.wH   = 0.126;
+      Fuel.wO   = 0.075;
+      Fuel.AFRst = 13.20;
 
 
     case 'Test4_OME25'
       % OME 25 properties
       Fuel.name = 'OME 25';
-      Fuel.LHV  = 36.2;   % [J/kg]
+      Fuel.LHV  = 36.2*MJ;   % [J/kg]
       Fuel.wC   = 0.739;   % carbon mass fraction [-]
-      Fuel.wH   = NaN;
-      Fuel.wO   = NaN;
-      Fuel.AFRst = NaN;
+      Fuel.wH   = 0.120;
+      Fuel.wO   = 0.141;
+      Fuel.AFRst = 12.02;
 
     %case 'ExampleData'
       % Example data settings
@@ -174,6 +174,9 @@ for k = 1:numel(fList)
     %      20261123_0000005_group 3_1.5 bar_14fdaq.txt
   tokRun  = regexp(fName,'^\d+_(\d+)_','tokens','once');
   tokLoad = regexp(fName,'_(\d+(?:\.\d+)?)\s*bar','tokens','once');
+  if isempty(tokLoad) % e.g. 20261203_0000001_OME25_1500RPM_IMEP1.5_14_fdaq.txt
+      tokLoad = regexp(fName,'IMEP(\d+(?:\.\d+)?)','tokens','once');
+  end
   tokSOI  = regexp(fName,'_(\d+)(?:soi)?_?fdaq','tokens','once');
   % Check if the filename contains the required information
   if isempty(tokRun) || isempty(tokLoad) || isempty(tokSOI)
