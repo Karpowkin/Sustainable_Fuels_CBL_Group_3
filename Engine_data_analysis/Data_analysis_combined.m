@@ -177,6 +177,9 @@ for k = 1:numel(fList)
   if isempty(tokLoad) % e.g. 20261203_0000001_OME25_1500RPM_IMEP1.5_14_fdaq.txt
       tokLoad = regexp(fName,'IMEP(\d+(?:\.\d+)?)','tokens','once');
   end
+  if isempty(tokLoad) % e.g. 20261126_0000014_HVO_1500RPM_1.5_14_fdaq.txt
+      tokLoad = regexp(fName,'RPM_(\d+(?:\.\d+)?)_','tokens','once');
+  end
   tokSOI  = regexp(fName,'_(\d+)(?:soi)?_?fdaq','tokens','once');
   % Check if the filename contains the required information
   if isempty(tokRun) || isempty(tokLoad) || isempty(tokSOI)
