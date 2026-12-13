@@ -68,12 +68,15 @@ nRange   = [1.25 1.35];    % expected polytropic exponent of compression
 
 % Pressure pegging method
 pegMode = 'ambient'; % 'ambient' or 'polytropic'
-%% Fuel properties (B7, handbook Table 2.1)
+%% Fuel properties
+% Same values as the Fuel Properties sheet in Reference data.xlsx
+% B7: handbook Table 2.1, HVO: IEA-AMF and JEC, OME3: Holzer et al. (C5H12O4)
+% Blends are vol%, values are mass weighted from B7 and OME3
 switch testName
     case 'Test1_B7'
       % B7 properties
       Fuel.name = 'B7';
-      Fuel.LHV  = 43.1*MJ;   % [J/kg]
+      Fuel.LHV  = 43.0*MJ;   % [J/kg]
       Fuel.wC   = 0.858;   % carbon mass fraction [-]
       Fuel.wH   = 0.136;
       Fuel.wO   = 0.006;
@@ -91,21 +94,21 @@ switch testName
     case 'Test3_OME12_5'
       % OME 12.5 properties
       Fuel.name = 'OME 12.5';
-      Fuel.LHV  = 39.6*MJ;   % [J/kg]
-      Fuel.wC   = 0.798;   % carbon mass fraction [-]
-      Fuel.wH   = 0.126;
+      Fuel.LHV  = 39.5*MJ;   % [J/kg]
+      Fuel.wC   = 0.796;   % carbon mass fraction [-]
+      Fuel.wH   = 0.129;
       Fuel.wO   = 0.075;
-      Fuel.AFRst = 13.20;
+      Fuel.AFRst = 13.26;
 
 
     case 'Test4_OME25'
       % OME 25 properties
       Fuel.name = 'OME 25';
-      Fuel.LHV  = 36.2*MJ;   % [J/kg]
-      Fuel.wC   = 0.739;   % carbon mass fraction [-]
-      Fuel.wH   = 0.120;
+      Fuel.LHV  = 36.1*MJ;   % [J/kg]
+      Fuel.wC   = 0.737;   % carbon mass fraction [-]
+      Fuel.wH   = 0.122;
       Fuel.wO   = 0.141;
-      Fuel.AFRst = 12.02;
+      Fuel.AFRst = 12.06;
 
     %case 'ExampleData'
       % Example data settings
