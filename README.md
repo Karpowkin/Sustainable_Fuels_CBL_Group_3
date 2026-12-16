@@ -11,6 +11,7 @@ All work is done in `Engine_data_analysis`. `Example_Data_Set` is the example fr
 
 - `Data_analysis_combined.m` - main script, runs all test points of one fuel
 - `Fuel_comparison.m` - compares the four fuels, run it after the main script
+- `Fuel_flow_error.m` - error of the fuel flow and the efficiency, run it after the main script
 - `SOI_simple.m` - makes the list of SOIs for the SOI sweep in the lab
 - `Functions/` and `Nasa/` - functions used by the scripts
 - `Data/Test1_B7`, `Data/Test2_HVO`, `Data/Test3_OME12_5`, `Data/Test4_OME25` - test data per fuel
@@ -47,6 +48,7 @@ Every fdaq file needs one sdaq file with the same run number (the second number 
    ```
 3. Run it. Do this for all four fuels.
 4. Run `Fuel_comparison.m`.
+5. Run `Fuel_flow_error.m`.
 
 The first run of a fuel takes longer because the txt files are saved as .mat files. After that it is faster.
 
@@ -65,6 +67,10 @@ The `Flag` column in the csv checks the data quality:
 - `combined_valid_points.csv` - all points, with the reason if a point is not valid
 - `best_SOI.csv` - best SOI per fuel and load
 - `fig1` to `fig4` - the figures for the report
+
+`Fuel_flow_error.m` saves in `Data`:
+- `fuel_flow_error.csv` - error of every point (95%), within one test (`dEta`) and between tests (`dEta_total`)
+- `fig5` and `fig6` - the fuel flow signal and the efficiency with error bars
 
 A point is not valid if the flag is not 0, the COV of IMEP is above 6%, the measured SOI is more than 1 degree off, or it is in the list of removed points (`manualOut`).
 
